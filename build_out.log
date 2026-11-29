@@ -1,0 +1,24 @@
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] -------------------------< esprit.fx:AutoLoc >--------------------------
+[INFO] Building AutoLoc 0.0.1-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- clean:3.5.0:clean (default-clean) @ AutoLoc ---
+[INFO] Deleting C:\IdeaProjects\AutoLoc\target
+[INFO] 
+[INFO] --- resources:3.5.0:resources (default-resources) @ AutoLoc ---
+[INFO] Copying 1 resource from src\main\resources to target\classes
+[INFO] Copying 0 resource from src\main\resources to target\classes
+[INFO] 
+[INFO] --- compiler:3.15.0:compile (default-compile) @ AutoLoc ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 50 source files with javac [debug parameters release 17] to target\classes
+[WARNING] /C:/IdeaProjects/AutoLoc/src/main/java/esprit/fx/autoloc/Mappers/ClientMapper.java:[12,12] Unmapped target properties: "idClient, numPermis, dateInscription, reservations".
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  4.393 s
+[INFO] Finished at: 2026-11-29T21:12:09+01:00
+[INFO] ------------------------------------------------------------------------

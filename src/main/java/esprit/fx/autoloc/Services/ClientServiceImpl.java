@@ -1,7 +1,10 @@
 package esprit.fx.autoloc.Services;
 
+import esprit.fx.autoloc.DTOs.ClientRequestDto;
+import esprit.fx.autoloc.DTOs.ClientResponseDto;
 import esprit.fx.autoloc.Entities.Client;
 import esprit.fx.autoloc.Exception.ResourceNotFoundException;
+import esprit.fx.autoloc.Mappers.ClientMapper;
 import esprit.fx.autoloc.Repositories.IClientRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
@@ -13,21 +16,20 @@ import java.util.List;
 public class ClientServiceImpl implements IClientService {
 
     private final IClientRepository clientRepository;
+    private final ClientMapper clientMapper;
 
     @Override
-    public Client create(Client client) {
-        if (client.getIdClient() != null) {
-            throw new IllegalArgumentException(
-                    "Un nouveau client ne doit pas avoir d'identifiant");
-        }
-        verifier(client);
-        return clientRepository.save(client);
+    public ClientResponseDto create(ClientRequestDto dto) {
+        Client client = clientMapper.toEntity(dto);
+        Client saved = clientRepository.save(client);
+        return clientMapper.toResponseDto(saved);
     }
 
     @Override
-    public Client findById(Long id) {
-        return clientRepository.findById(id)
+    public ClientResponseDto findById(Long id) {
+        Client client = clientRepository.findById(id)
                 .orElseThrow(() -> new ResourceNotFoundException("Client", id));
+        return clientMapper.toResponseDto(client);
     }
 
     @Override
@@ -37,8 +39,8 @@ public class ClientServiceImpl implements IClientService {
 
     @Override
     public Client update(Long id, Client client) {
-        Client existant = findById(id);
-        verifier(client);
+        Client existant = clientRepository.findById(id)
+                .orElseThrow(() -> new ResourceNotFoundException("Client", id));
         existant.setNom(client.getNom());
         existant.setPrenom(client.getPrenom());
         existant.setEmail(client.getEmail());
@@ -54,12 +56,5 @@ public class ClientServiceImpl implements IClientService {
             throw new ResourceNotFoundException("Client", id);
         }
         clientRepository.deleteById(id);
-    }
-
-    private void verifier(Client client) {
-        if (client.getNom() == null || client.getNom().isBlank()
-                || client.getEmail() == null || client.getEmail().isBlank()) {
-            throw new IllegalArgumentException("Le nom et l'e-mail du client sont obligatoires");
-        }
     }
 }

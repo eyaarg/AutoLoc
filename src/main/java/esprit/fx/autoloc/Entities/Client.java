@@ -1,4 +1,5 @@
 package esprit.fx.autoloc.Entities;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import lombok.*;
 
@@ -17,6 +18,6 @@ public class Client {
     private String telephone;
     private String numPermis;
     private LocalDate dateInscription;
+    @JsonIgnore
     @OneToMany(mappedBy = "client", cascade = CascadeType.PERSIST, fetch = FetchType.LAZY)
-    private List<Reservation> reservations = new ArrayList<>();
-}
+    private List<Reservation> reservations = new ArrayList<>();}
